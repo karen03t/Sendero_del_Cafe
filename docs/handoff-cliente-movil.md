@@ -3,6 +3,8 @@
 Documento de traspaso para iniciar el desarrollo de la app móvil en una sesión nueva.
 Fecha: 27/11/2026.
 
+> Prompt maestro actualizado con la filosofía de diseño Material 3 de Residencial 23: `docs/prompt-movil-residencial23.md`.
+
 ## 1. Contexto del proyecto
 
 - Proyecto académico UAM: aplicación de turismo para el **Eje Cafetero** (Quindío, Risaralda, Caldas).
