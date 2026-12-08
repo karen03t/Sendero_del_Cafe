@@ -1,0 +1,257 @@
+{
+  "collection": {
+    "name": "PDSW · RF-05 Módulo administrativo y RF-02 consulta pública"
+  },
+  "stats": {
+    "requests": {
+      "total": 15,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 33,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "timings": {
+    "responseAverage": 42.666666666666664,
+    "responseMin": 3,
+    "responseMax": 164,
+    "responseSd": 46.14421836903177,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1796758634310,
+    "completed": 1796758635214
+  },
+  "executions": [
+    {
+      "name": "00 · Registro de turista (201)",
+      "code": 201,
+      "assertions": [
+        {
+          "name": "201 Created",
+          "passed": true
+        },
+        {
+          "name": "devuelve tokenSesion",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "01 · Login de operador (200)",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 OK",
+          "passed": true
+        },
+        {
+          "name": "rol OPERADOR",
+          "passed": true
+        },
+        {
+          "name": "trae token",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "02 · CA-05 Crear lugar (201)",
+      "code": 201,
+      "assertions": [
+        {
+          "name": "201 Created",
+          "passed": true
+        },
+        {
+          "name": "estado ACTIVO",
+          "passed": true
+        },
+        {
+          "name": "devuelve id",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "03 · Listar lugares activos (200)",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 OK",
+          "passed": true
+        },
+        {
+          "name": "incluye el lugar creado",
+          "passed": true
+        },
+        {
+          "name": "pagina con total",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "04 · Consultar detalle (200)",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 OK",
+          "passed": true
+        },
+        {
+          "name": "mismo lugar",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "05 · Filtrar por categoría (200)",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 OK",
+          "passed": true
+        },
+        {
+          "name": "devuelve solo ecológicos",
+          "passed": true
+        },
+        {
+          "name": "incluye el lugar creado",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "06 · Filtrar por municipio (200)",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 OK",
+          "passed": true
+        },
+        {
+          "name": "todos de Salento",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "06b · Filtrar por interés y paginar (200)",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 OK",
+          "passed": true
+        },
+        {
+          "name": "una sola parada por página",
+          "passed": true
+        },
+        {
+          "name": "hay resultados ecológicos",
+          "passed": true
+        },
+        {
+          "name": "totalPages coherente",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "07 · CA-06 Editar lugar (200)",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 OK",
+          "passed": true
+        },
+        {
+          "name": "nombre actualizado",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "08 · CA-08 Inactivar lugar (200)",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 OK",
+          "passed": true
+        },
+        {
+          "name": "código LUGAR_INACTIVADO",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "09 · Auditoría con las tres acciones (200)",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 OK",
+          "passed": true
+        },
+        {
+          "name": "registra CREAR, EDITAR e INACTIVAR",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "10 · Crear sin token (401/403)",
+      "code": 403,
+      "assertions": [
+        {
+          "name": "rechaza sin token",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "11 · Crear como turista (403)",
+      "code": 403,
+      "assertions": [
+        {
+          "name": "403 Forbidden",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "12 · Registro público de operador bloqueado (403)",
+      "code": 403,
+      "assertions": [
+        {
+          "name": "403 Forbidden",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "13 · Login con credenciales inválidas (401)",
+      "code": 401,
+      "assertions": [
+        {
+          "name": "401 Unauthorized",
+          "passed": true
+        },
+        {
+          "name": "código CREDENCIALES_INVALIDAS",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
