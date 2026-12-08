@@ -1,0 +1,177 @@
+{
+  "collection": {
+    "name": "PDSW · RF-01 Registro de turista"
+  },
+  "stats": {
+    "requests": {
+      "total": 9,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 22,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "timings": {
+    "responseAverage": 64.77777777777777,
+    "responseMin": 6,
+    "responseMax": 317,
+    "responseSd": 94.51487569898754,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1796758628063,
+    "completed": 1796758628826
+  },
+  "executions": [
+    {
+      "name": "00 · Catálogo de intereses (200)",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 OK",
+          "passed": true
+        },
+        {
+          "name": "Devuelve 3 intereses activos",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "01 · CP-01 Registro válido (201)",
+      "code": 201,
+      "assertions": [
+        {
+          "name": "201 Created",
+          "passed": true
+        },
+        {
+          "name": "Devuelve id",
+          "passed": true
+        },
+        {
+          "name": "Devuelve token JWT de 3 segmentos",
+          "passed": true
+        },
+        {
+          "name": "Conserva los 2 intereses enviados",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "02 · CP-02 Correo duplicado (409)",
+      "code": 409,
+      "assertions": [
+        {
+          "name": "409 Conflict",
+          "passed": true
+        },
+        {
+          "name": "Código CORREO_DUPLICADO",
+          "passed": true
+        },
+        {
+          "name": "Mensaje exacto del contrato",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "03 · CP-03 Sin correo (400)",
+      "code": 400,
+      "assertions": [
+        {
+          "name": "400 Bad Request",
+          "passed": true
+        },
+        {
+          "name": "Código CORREO_OBLIGATORIO",
+          "passed": true
+        },
+        {
+          "name": "Mensaje exacto",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "04 · CA-02 Sin intereses (400)",
+      "code": 400,
+      "assertions": [
+        {
+          "name": "400 Bad Request",
+          "passed": true
+        },
+        {
+          "name": "Código SIN_INTERESES",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "05 · RNF-02 Sin consentimiento (400)",
+      "code": 400,
+      "assertions": [
+        {
+          "name": "400 Bad Request",
+          "passed": true
+        },
+        {
+          "name": "Código CONSENTIMIENTO_REQUERIDO",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "06 · Interés inexistente (400)",
+      "code": 400,
+      "assertions": [
+        {
+          "name": "400 Bad Request",
+          "passed": true
+        },
+        {
+          "name": "Código INTERES_INEXISTENTE",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "07 · Contraseña corta (400)",
+      "code": 400,
+      "assertions": [
+        {
+          "name": "400 Bad Request",
+          "passed": true
+        },
+        {
+          "name": "Código PASSWORD_MINIMO",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "08 · OAuth sin idTokenExterno (400)",
+      "code": 400,
+      "assertions": [
+        {
+          "name": "400 Bad Request",
+          "passed": true
+        },
+        {
+          "name": "Código TOKEN_EXTERNO_OBLIGATORIO",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

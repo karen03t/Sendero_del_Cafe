@@ -1,0 +1,205 @@
+{
+  "collection": {
+    "name": "PDSW · RF-03 Rutas"
+  },
+  "stats": {
+    "requests": {
+      "total": 17,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 17,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "timings": {
+    "responseAverage": 40.529411764705884,
+    "responseMin": 7,
+    "responseMax": 93,
+    "responseSd": 29.690794071482085,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1796758640144,
+    "completed": 1796758641114
+  },
+  "executions": [
+    {
+      "name": "00 · Login operador",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 y token de operador",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "01 · Crear lugar A",
+      "code": 201,
+      "assertions": [
+        {
+          "name": "201 y guarda el id",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "02 · Crear lugar B",
+      "code": 201,
+      "assertions": [
+        {
+          "name": "201 y guarda el id",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "03 · Crear lugar C",
+      "code": 201,
+      "assertions": [
+        {
+          "name": "201 y guarda el id",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "04 · Registro turista",
+      "code": 201,
+      "assertions": [
+        {
+          "name": "201 o 409 si ya existia",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "05 · Login turista",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 y token de turista",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "06 · Propuesta de ruta",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 con paradas dentro del tiempo",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "07 · Guardar ruta",
+      "code": 201,
+      "assertions": [
+        {
+          "name": "201 ACTIVA con paradas",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "08 · Listar mis rutas",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 y contiene la ruta creada",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "09 · Editar: reordenar y quitar",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 con el nuevo orden",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "10 · Inactivar ruta",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 RUTA_INACTIVADA",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "11 · Ya no aparece en activas",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "no contiene la ruta inactivada",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "12 · Aparece en inactivas",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "contiene la ruta inactivada",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "13 · Recuperar ruta",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 y vuelve a ACTIVA",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "14 · Sincronizar cambios",
+      "code": 200,
+      "assertions": [
+        {
+          "name": "200 y devuelve la ruta en el delta",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "15 · Operador no puede ver rutas",
+      "code": 403,
+      "assertions": [
+        {
+          "name": "403 para OPERADOR",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "16 · Sin token no hay acceso",
+      "code": 403,
+      "assertions": [
+        {
+          "name": "401 o 403 sin token",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
