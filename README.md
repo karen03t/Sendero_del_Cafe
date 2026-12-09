@@ -196,9 +196,9 @@ flowchart LR
 | Pruebas JUnit | 23 / 23 en verde |
 | Newman | 41 requests · 72 aserciones · 0 fallos |
 | Defectos | 16 cerrados · 1 abierto (mitigado) |
-| Sprints ejecutados | [N] |
-| PR fusionados | `develop`: [N] · `master`: [N] |
-| Dailies por rol | PO [N] · INT [N] · BE [N] · DAT [N] · QA [N] |
+| Sprints ejecutados | [No registrado] |
+| PR fusionados | `develop`: [No registrado] · `master`: [No registrado] |
+| Dailies por rol | PO [No registrado] · INT [No registrado] · BE [No registrado] · DAT [No registrado] · QA [No registrado] |
 
 Informe y matriz: `docs/matriz-pruebas-consolidada.md` · CI: GitHub Actions, run 46065361816.
 
